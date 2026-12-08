@@ -4,6 +4,10 @@
     --black: #0b0b0b;
     --white: #ffffff;
     --gray: #b5b5b5;
+
+    /* Grid settings: tweak these to change the background */
+    --grid-size: 50px;
+    --grid-line: rgba(225, 6, 0, 0.18);
 }
 
 
@@ -14,13 +18,31 @@
 }
 
 
-
 body{
     background-color: var(--black);
     color: var(--white);
     font-family: 'Poppins', sans-serif;
     overflow-x: hidden;
     padding-top: 20px;
+}
+
+
+/* Red grid background: top section only, fading out toward the sides and bottom */
+body::before{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: var(--grid-size) var(--grid-size);
+    -webkit-mask-image: radial-gradient(ellipse 80% 100% at 50% 0%, #000 30%, transparent 100%);
+    mask-image: radial-gradient(ellipse 80% 100% at 50% 0%, #000 30%, transparent 100%);
 }
 
 
@@ -114,6 +136,7 @@ header{
 .link-ul li a.active::after{
     width: 100%;
 }
+
 .sco-ul{
     display: flex;
     gap: 16px;
@@ -186,8 +209,8 @@ header{
 }
 
 .btn a:first-child{
-        background:var(--red);
-        box-shadow:0 0 18px rgba(225,6,0,0.6);
+    background: var(--red);
+    box-shadow: 0 0 18px rgba(225,6,0,0.6);
 }
 
 .btn a:hover{
@@ -195,12 +218,12 @@ header{
     box-shadow: 0 0 20px var(--red);
 }
 
+
 .Me{
     position: relative;
     width: 380px;
     height: 380px;
 }
-
 
 .Me img{
     width: 280px;
@@ -279,19 +302,6 @@ header{
         transform: translate(-50%, -50%) rotate(360deg);
     }
 }
-
-
-@keyframes spin{
-    from{
-        transform: translate(-50%, -50%) rotate(0deg);
-    }
-    to{
-        transform: translate(-50%, -50%) rotate(360deg);
-    }
-}
-
-
-
 .about{
     padding: 120px 180px;
 }
