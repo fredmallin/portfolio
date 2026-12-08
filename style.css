@@ -549,6 +549,10 @@ header{
    SECTION TITLE
    ========================= */
 
+/* =========================
+   SECTION TITLE
+   ========================= */
+
 .section-title {
     font-family: 'Orbitron', sans-serif;
     font-size: 42px;
@@ -556,42 +560,20 @@ header{
     text-align: center;
     position: relative;
 
-    /* Scroll animation */
-    opacity: 0;
-    transform: translateY(-40px);
-
-    transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-
-/* Title becomes visible */
-.section-title.show-title {
     opacity: 1;
     transform: translateY(0);
 }
 
-
 /* Red underline */
-
 .section-title::after {
     content: '';
-    width: 0;
+    width: 70px;
     height: 3px;
     background: var(--red);
     display: block;
     margin: 15px auto 0;
-
     box-shadow: 0 0 12px var(--red);
-
-    transition: width 0.8s ease 0.3s;
-}
-
-
-/* Animate underline */
-
-.section-title.show-title::after {
-    width: 70px;
-}
+}git 
 
 
 /* =========================
