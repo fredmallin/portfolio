@@ -549,19 +549,18 @@ header{
    SECTION TITLE
    ========================= */
 
-/* =========================
-   SECTION TITLE
-   ========================= */
-
 .section-title {
     font-family: 'Orbitron', sans-serif;
     font-size: 42px;
+    color: white;
     margin-bottom: 70px;
     text-align: center;
     position: relative;
 
-    opacity: 1;
-    transform: translateY(0);
+    /* Fade-in animation */
+    opacity: 0;
+    transform: translateY(-40px);
+    animation: titleFade 1s ease forwards;
 }
 
 /* Red underline */
@@ -573,7 +572,30 @@ header{
     display: block;
     margin: 15px auto 0;
     box-shadow: 0 0 12px var(--red);
-}git 
+
+    animation: lineGrow 1s ease forwards;
+}
+
+@keyframes titleFade {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes lineGrow {
+    from {
+        width: 0;
+    }
+    to {
+        width: 70px;
+    }
+}
+/* Animate underline */
+
+.section-title.show-title::after {
+    width: 70px;
+}
 
 
 /* =========================
