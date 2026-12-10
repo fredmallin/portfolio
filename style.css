@@ -941,6 +941,223 @@ header{
 
 
 /* =====================================================
+   EXTRA ANIMATIONS
+   Motion only: no colors, glows, or shadows were changed.
+   (placed before the responsive section so media queries can still override)
+   ===================================================== */
+
+html{
+    scroll-behavior: smooth;
+}
+
+@keyframes fadeUp{
+    from{ opacity: 0; translate: 0 40px; }
+    to{   opacity: 1; translate: 0 0; }
+}
+
+@keyframes popIn{
+    from{ opacity: 0; scale: 0.6; rotate: -20deg; }
+    to{   opacity: 1; scale: 1;   rotate: 0deg; }
+}
+
+@keyframes headerDrop{
+    from{ transform: translateY(-100%); opacity: 0; }
+    to{   transform: translateY(0);     opacity: 1; }
+}
+
+@keyframes floaty{
+    0%, 100%{ transform: translateY(0); }
+    50%{      transform: translateY(-14px); }
+}
+
+
+/* ---------- Header ---------- */
+
+header{
+    animation: headerDrop 0.8s ease backwards;
+}
+
+.link-ul li a,
+.sco-ul li a{
+    display: inline-block;
+}
+
+.link-ul li a:hover{
+    transform: translateY(-2px);
+}
+
+.sco-ul li a:hover{
+    transform: translateY(-4px) scale(1.18);
+}
+
+
+/* ---------- Hero first appearance ---------- */
+
+.hi h1{
+    animation: fadeUp 0.9s ease 0.1s both;
+}
+
+.main h3{
+    animation: fadeUp 0.9s ease 0.3s both;
+}
+
+.main p{
+    animation: fadeUp 0.9s ease 0.5s both;
+}
+
+.btn{
+    animation: fadeUp 0.9s ease 0.7s both;
+}
+
+.Me{
+    animation: popIn 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s both;
+}
+
+
+/* ---------- Hero buttons: shine sweep + lift ---------- */
+
+.btn a{
+    position: relative;
+    overflow: hidden;
+}
+
+.btn a::before{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+}
+
+.btn a:hover::before{
+    left: 140%;
+}
+
+.btn a:hover{
+    transform: translateY(-3px);
+}
+
+.btn a:active{
+    transform: scale(0.97);
+}
+
+
+/* ---------- Orbit icons ---------- */
+
+.Me:hover .orbit{
+    animation-play-state: paused;
+}
+
+.icon{
+    transition: background 0.3s ease, box-shadow 0.3s ease, scale 0.3s ease;
+}
+
+.icon:hover{
+    scale: 1.25;
+}
+
+
+/* ---------- About ---------- */
+
+.about-img img{
+    animation: floaty 5s ease-in-out infinite;
+}
+
+.etud,
+.exp,
+.soft{
+    transition: transform 0.35s ease;
+}
+
+.etud:hover,
+.exp:hover,
+.soft:hover{
+    transform: translateY(-8px);
+}
+
+
+/* ---------- Projects: image shine sweep ---------- */
+
+.project-image::before{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(110deg, transparent, rgba(255,255,255,0.18), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.8s ease;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.project-card:hover .project-image::before{
+    left: 130%;
+}
+
+
+/* ---------- Contact ---------- */
+
+.contact-item{
+    transition: transform 0.3s ease;
+}
+
+.contact-item:hover{
+    transform: translateX(8px);
+}
+
+.social-link:hover{
+    transform: translateY(-6px) scale(1.12);
+}
+
+.form-group input:focus,
+.form-group textarea:focus{
+    transform: translateY(-2px);
+}
+
+.contact-form button{
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-form button::before{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+}
+
+.contact-form button:hover::before{
+    left: 140%;
+}
+
+.contact-form button:active{
+    transform: scale(0.97);
+}
+
+
+/* ---------- Footer ---------- */
+
+.footer-social a{
+    display: inline-block;
+}
+
+.footer-social a:hover{
+    transform: translateY(-5px) scale(1.2);
+}
+
+
+/* =====================================================
    RESPONSIVE: LARGE LAPTOPS
    ===================================================== */
 
@@ -1328,6 +1545,87 @@ header{
         margin-top: 140px;
     }
 
+}
+
+
+/* =====================================================
+   MENU + SCROLL ANIMATIONS
+   ===================================================== */
+
+@keyframes menuDrop{
+    from{ opacity: 0; transform: translateY(-15px); }
+    to{   opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 1024px){
+
+    .links.active{
+        animation: menuDrop 0.35s ease;
+    }
+
+    .links.active .link-ul li{
+        animation: fadeUp 0.4s ease both;
+    }
+
+    .links.active .link-ul li:nth-child(1){ animation-delay: 0.05s; }
+    .links.active .link-ul li:nth-child(2){ animation-delay: 0.10s; }
+    .links.active .link-ul li:nth-child(3){ animation-delay: 0.15s; }
+    .links.active .link-ul li:nth-child(4){ animation-delay: 0.20s; }
+    .links.active .link-ul li:nth-child(5){ animation-delay: 0.25s; }
+    .links.active .link-ul li:nth-child(6){ animation-delay: 0.30s; }
+    .links.active .link-ul li:nth-child(7){ animation-delay: 0.35s; }
+
+    .menu-toggle:active{
+        transform: scale(0.9) rotate(90deg);
+    }
+
+}
+
+/* Scroll-driven reveals: progressive enhancement.
+   Browsers without support simply show everything normally. */
+@media (prefers-reduced-motion: no-preference){
+    @supports (animation-timeline: view()){
+
+        @keyframes revealUp{
+            from{ opacity: 0; translate: 0 60px; }
+            to{   opacity: 1; translate: 0 0; }
+        }
+
+        @keyframes revealLeft{
+            from{ opacity: 0; translate: -70px 0; }
+            to{   opacity: 1; translate: 0 0; }
+        }
+
+        @keyframes revealRight{
+            from{ opacity: 0; translate: 70px 0; }
+            to{   opacity: 1; translate: 0 0; }
+        }
+
+        .about-img,
+        .contact-info{
+            animation: revealLeft linear both;
+            animation-timeline: view();
+            animation-range: entry 0% cover 30%;
+        }
+
+        .about-text,
+        .contact-form{
+            animation: revealRight linear both;
+            animation-timeline: view();
+            animation-range: entry 0% cover 30%;
+        }
+
+        .etud,
+        .exp,
+        .soft,
+        .service-card,
+        .services h2{
+            animation: revealUp linear both;
+            animation-timeline: view();
+            animation-range: entry 0% cover 30%;
+        }
+
+    }
 }
 
 
